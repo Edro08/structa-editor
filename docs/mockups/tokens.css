@@ -1,0 +1,369 @@
+/* ==========================================================================
+   Structa Design Tokens — Snow & Slate (Light) + Pure OLED (Dark)
+   Extracted from app/src/main/java/com/edro08/structa/ui/theme/{Color,Theme,Spacing,ScreenStyle}.kt
+   Preserves all semantic variable names expected by mockup-shell.css.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12px - labelSmall */
+  --text-sm: 0.875rem;   /* 14px - bodyMedium */
+  --text-base: 1rem;     /* 16px - bodyLarge */
+  --text-lg: 1.125rem;   /* 18px - titleMedium */
+  --text-xl: 1.375rem;   /* 22px - headlineSmall */
+  --text-2xl: 1.75rem;   /* 28px */
+
+  /* Spacing scale (StructaSpacing & ScreenStyle) */
+  --space-1: 0.25rem;    /* 4px */
+  --space-2: 0.5rem;     /* 8px - compact */
+  --space-3: 0.75rem;    /* 12px */
+  --space-4: 1rem;       /* 16px - content / pagePadding */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px - section */
+  --space-8: 2rem;       /* 32px - hero */
+
+  /* Radii (ScreenStyle) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-panel: 20px;
+  --radius-dialog: 24px;
+  --radius-full: 9999px;
+
+  /* Light theme: Snow & Slate */
+  --bg-canvas: #f8f9fb;                 /* LightBackground */
+  --bg-surface: #ffffff;                /* LightSurface */
+  --bg-surface-muted: #eff2f6;          /* LightSurfaceContainer */
+  --bg-elevated: #f1f3f7;               /* LightSurfaceRaised */
+  --bg-container-low: #f6f8fa;          /* LightSurfaceContainerLow */
+  --bg-container-high: #e8ecf2;         /* LightSurfaceContainerHigh */
+  --bg-container-highest: #dde3ed;      /* LightSurfaceContainerHighest */
+
+  --text-primary: #111827;              /* LightTextPrimary */
+  --text-secondary: #4b5563;            /* LightTextSecondary */
+  --text-muted: #9ca3af;                /* LightTextMuted */
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #e2e6ee;             /* LightOutlineVariant */
+  --border-strong: #cbd2de;             /* LightOutline */
+
+  /* Brand & Developer Accents */
+  --accent-primary: #4f46e5;            /* StructaIndigo / StructaPurple */
+  --accent-primary-hover: #4338ca;      /* StructaIndigoDeep */
+  --accent-soft: #eef2ff;               /* primaryContainer */
+  --accent-lavender: #4338ca;           /* High-contrast indigo for light */
+  --accent-cyan: #2563eb;               /* StructaBlue accessible link */
+  --accent-tile-bg: #eef2ff;            /* iconTileBackground */
+  --accent-tile-border: #c7d2fe;        /* iconTileBorder */
+
+  /* Semantic Status */
+  --status-success: #10b981;            /* StatusGreen */
+  --status-success-soft: rgba(16, 185, 129, 0.14);
+  --status-warning: #f59e0b;            /* StatusOrange */
+  --status-warning-soft: rgba(245, 158, 11, 0.14);
+  --status-error: #ef4444;              /* StatusRed */
+  --status-error-soft: rgba(239, 68, 68, 0.14);
+
+  /* Syntax Highlighting (Light) */
+  --code-bg: #ffffff;
+  --code-gutter: #f6f8fa;
+  --code-active-line: rgba(79, 70, 229, 0.06);
+  --code-keyword: #7c3aed;              /* CodeKeywordLight */
+  --code-function: #2563eb;             /* CodeFunctionLight */
+  --code-string: #059669;               /* CodeStringLight */
+  --code-number: #d97706;               /* CodeNumberLight */
+  --code-comment: #6b7280;              /* CodeCommentLight */
+  --code-operator: #0284c7;             /* CodeOperatorLight */
+  --code-block-bg: #f1f5f9;
+  --code-block-header: #e2e8f0;
+
+  /* Skeleton & Shadows */
+  --skeleton-base: #e2e6ee;
+  --skeleton-shine: #f1f3f7;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.10);
+  --shadow-frame: 0 24px 60px rgba(17, 24, 39, 0.18);
+}
+
+[data-theme="dark"] {
+  /* Dark theme: Pure OLED */
+  --bg-canvas: #000000;                 /* DarkBackground (OLED Black) */
+  --bg-surface: #0e0f12;                /* DarkSurface */
+  --bg-surface-muted: #12141a;          /* DarkSurfaceContainer */
+  --bg-elevated: #18191e;               /* DarkSurfaceRaised */
+  --bg-container-low: #0a0b0e;          /* DarkSurfaceContainerLow */
+  --bg-container-high: #1b1e26;         /* DarkSurfaceContainerHigh */
+  --bg-container-highest: #242834;      /* DarkSurfaceContainerHighest */
+
+  --text-primary: #f8fafc;              /* DarkTextPrimary */
+  --text-secondary: #94a3b8;            /* DarkTextSecondary */
+  --text-muted: #64748b;                /* DarkTextMuted */
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #181b22;             /* DarkOutlineVariant */
+  --border-strong: #262b36;             /* DarkOutline */
+
+  /* Brand & Developer Accents */
+  --accent-primary: #4f46e5;            /* StructaPurple */
+  --accent-primary-hover: #6366f1;
+  --accent-soft: rgba(79, 70, 229, 0.16);
+  --accent-lavender: #818cf8;           /* StructaLavender / StructaFolder */
+  --accent-cyan: #38bdf8;               /* StructaCyan */
+  --accent-tile-bg: rgba(79, 70, 229, 0.15);
+  --accent-tile-border: rgba(79, 70, 229, 0.30);
+
+  /* Semantic Status */
+  --status-success: #10b981;            /* StatusGreen */
+  --status-success-soft: rgba(16, 185, 129, 0.14);
+  --status-warning: #f59e0b;            /* StatusOrange */
+  --status-warning-soft: rgba(245, 158, 11, 0.15);
+  --status-error: #ef4444;              /* StatusRed */
+  --status-error-soft: rgba(239, 68, 68, 0.15);
+
+  /* Syntax Highlighting (Dark) */
+  --code-bg: #000000;
+  --code-gutter: #0a0b0e;
+  --code-active-line: rgba(129, 140, 248, 0.09);
+  --code-keyword: #c792ea;              /* CodeKeywordDark */
+  --code-function: #82aaff;             /* CodeFunctionDark */
+  --code-string: #c3e88d;               /* CodeStringDark */
+  --code-number: #f78c6c;               /* CodeNumberDark */
+  --code-comment: #637777;              /* CodeCommentDark */
+  --code-operator: #89ddff;             /* CodeOperatorDark */
+  --code-block-bg: #18191e;
+  --code-block-header: rgba(36, 40, 52, 0.7);
+
+  /* Skeleton & Shadows */
+  --skeleton-base: #12141a;
+  --skeleton-shine: #242834;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.78);
+  --shadow-frame: 0 28px 70px rgba(0, 0, 0, 0.85);
+}
+
+/* ==========================================================================
+   Structa Shared Android Screen Primitives
+   ========================================================================== */
+
+.st-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+}
+
+.st-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.st-icon-btn:hover {
+  background: var(--bg-container-high);
+}
+
+.st-icon-tile {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-tile-bg);
+  border: 1px solid var(--accent-tile-border);
+  color: var(--accent-lavender);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.st-icon-tile.is-warn {
+  background: var(--status-warning-soft);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: var(--status-warning);
+}
+
+.st-icon-tile.is-danger {
+  background: var(--status-error-soft);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--status-error);
+}
+
+.st-bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  height: 76px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 0 6px;
+}
+
+.st-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.st-nav-pill {
+  width: 56px;
+  height: 30px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.st-nav-item.is-active {
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .st-nav-item.is-active {
+  color: var(--accent-lavender);
+}
+
+.st-nav-item.is-active .st-nav-pill {
+  background: var(--accent-soft);
+}
+
+.st-primary-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s ease;
+}
+
+.st-primary-btn:hover {
+  background: var(--accent-primary-hover);
+}
+
+.st-dialog-overlay {
+  align-items: center !important;
+  padding: 18px !important;
+}
+
+.st-dialog {
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-dialog);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.st-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.st-dialog-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.st-dialog-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.st-dialog-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.st-input {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-container-high);
+  color: var(--text-primary);
+  padding: 0 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.st-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.st-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.st-divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 8px 0;
+}
+
+.st-progress-bar {
+  height: 3px;
+  width: 100%;
+  background: var(--accent-soft);
+  overflow: hidden;
+  position: relative;
+}
+
+.st-progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: var(--accent-primary);
+  animation: st-indeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes st-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
