@@ -1,12 +1,20 @@
-# Agent Instructions
+# Agent Instructions — Structa
 
-Read the applicable specifications in `agents/specs/` before modifying code:
-- `agents/specs/architecture.md`: package boundaries, dependency direction, and composition rules.
+Read the applicable specifications in `docs/specs/` and mockups in `docs/mockups/` (when present) before modifying code:
+- `docs/specs/prd.md`: product scope, user stories, and acceptance criteria *(created in Product step)*.
+- [`docs/specs/design.md`](docs/specs/design.md): UI design specification and references to interactive mockups in [`docs/mockups/index.html`](docs/mockups/index.html).
+- [`docs/specs/architecture.md`](docs/specs/architecture.md): package boundaries, dependency direction, and composition rules.
 
 ## Context and Progress Tracking
 
-Agents may use the `agents/context/` directory to deposit and maintain context `.md` files for task tracking, reporting, and knowledge retention:
-- `history.md`: chronicle of project milestones, phases, and snapshots. Must start with `# Historial de [project_name]` and list phases/milestones in reverse chronological order (most recent first / cortes en orden cronológico descendente).
-- `phases.md` / `fases.md`: implementation phases, roadmaps, and step-by-step checklists.
-- `reports.md` / `reportes.md`: analysis reports, technical audits, and benchmark summaries.
-- Additional markdown files as needed to retain execution context across sessions.
+Agents use `agents/context/` to maintain living project context and verification gates across sessions:
+- [`agents/context/history.md`](agents/context/history.md): chronicle of project milestones, phases, and snapshots in reverse chronological order (most recent first).
+- [`agents/context/fases.md`](agents/context/fases.md): implementation phases, roadmaps, and step-by-step checklists.
+- `agents/context/code-review.md`: code & architecture review log and `Gate 3` consultant iterations (`STATUS: PASS | FAIL`) *(created/updated in Step 5)*.
+- `agents/context/qa-report.md`: integration and E2E verification report (`STATUS: PASS | FAIL`) *(created in Step 6: QA)*.
+- `agents/context/security-report.md`: security hardening and vulnerability audit report (`STATUS: PASS | FAIL`) *(created in Step 7: Security, when opted in)*.
+
+## Repository Standards
+
+- **Relative paths only**: All documentation links, scripts, and configs must remain path-agnostic from the repository root backwards.
+- **Explicit Git consent**: Never run `git commit` or `git push` autonomously; follow the active Git skill (e.g., `edro-git`) or repository commit conventions when the user requests a commit.
