@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05 · Ajustes — Structa</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <style>
+      .settings-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px 16px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .cat-header {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--accent-lavender);
+        margin-bottom: 10px;
+      }
+      .pref-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 2px;
+      }
+      .pref-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .pref-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .pref-sub {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 1px;
+      }
+      .seg-pill {
+        display: inline-flex;
+        padding: 2px;
+        border-radius: 18px;
+        background: var(--bg-container-high);
+        border: 1px solid var(--border-subtle);
+        gap: 2px;
+        flex-shrink: 0;
+      }
+      .seg-opt {
+        padding: 4px 8px;
+        border-radius: 14px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .seg-opt.is-on {
+        background: var(--accent-primary);
+        color: #ffffff;
+      }
+      .font-pill {
+        display: inline-flex;
+        padding: 2px;
+        border-radius: 10px;
+        background: var(--bg-container-high);
+        border: 1px solid var(--border-subtle);
+        gap: 2px;
+      }
+      .font-opt {
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 11px;
+        color: var(--text-secondary);
+      }
+      .font-opt.is-on {
+        background: var(--bg-container-highest);
+        color: var(--text-primary);
+        font-weight: 700;
+      }
+      .stepper {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 4px;
+        border-radius: 10px;
+        background: var(--bg-container-high);
+        border: 1px solid var(--border-subtle);
+        gap: 4px;
+      }
+      .stepper-btn {
+        width: 26px;
+        height: 26px;
+        border: none;
+        background: transparent;
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .stepper-val {
+        width: 44px;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-lavender);
+      }
+      .m3-switch {
+        width: 44px;
+        height: 26px;
+        border-radius: 13px;
+        background: var(--accent-primary);
+        position: relative;
+        flex-shrink: 0;
+      }
+      .m3-switch::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #ffffff;
+        top: 3px;
+        right: 3px;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .perm-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body class="mockup-screen">
+    <!-- Top Bar -->
+    <header class="st-topbar">
+      <a href="01-home.html" class="st-icon-btn" aria-label="Atrás">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </a>
+      <span style="font-size:17px;font-weight:700;">Ajustes</span>
+    </header>
+
+    <!-- 1. DEFAULT: Permiso activo -->
+    <section
+      class="settings-body"
+      data-state-view="default"
+      data-state-label="1. Permiso activo"
+    >
+      <div>
+        <div class="cat-header">APARIENCIA</div>
+        <div class="pref-row">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Tema</div>
+            <div class="pref-sub">Modo Oscuro (Obsidian)</div>
+          </div>
+          <div class="seg-pill">
+            <span class="seg-opt is-on">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+              Oscuro
+            </span>
+            <span class="seg-opt">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+              Claro
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="st-divider" />
+
+      <div>
+        <div class="cat-header">EDITOR DE TEXTO</div>
+        <div class="pref-row">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Tipo de letra</div>
+            <div class="pref-sub">Monoespaciada</div>
+          </div>
+          <div class="font-pill">
+            <span class="font-opt">Sans</span>
+            <span class="font-opt is-on" style="font-family:var(--font-mono);">Mono</span>
+          </div>
+        </div>
+
+        <div class="pref-row" style="margin-top:8px;">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Tamaño de letra</div>
+            <div class="pref-sub">Escala de lectura en sp</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="stepper-btn">−</button>
+            <span class="stepper-val">14 sp</span>
+            <button type="button" class="stepper-btn">+</button>
+          </div>
+        </div>
+
+        <div class="pref-row" style="margin-top:8px;">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Barra de símbolos</div>
+            <div class="pref-sub">Fila de accesos rápidos sobre el teclado</div>
+          </div>
+          <div class="m3-switch" aria-label="Activado"></div>
+        </div>
+      </div>
+
+      <hr class="st-divider" />
+
+      <div>
+        <div class="cat-header">ALMACENAMIENTO</div>
+        <div class="pref-row" style="align-items:flex-start;">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Acceso completo</div>
+            <div class="pref-sub">Rutas directas del almacenamiento compartido.</div>
+            <div class="perm-footer">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+                <span class="status-dot" style="background:var(--status-success);"></span>
+                Estado: Activo
+              </span>
+              <button type="button" data-set-state="permission-missing" style="border:none;background:none;color:var(--accent-lavender);font-size:12px;font-weight:700;">
+                Administrar permiso
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PERMISSION MISSING (All 3 sections intact; only StorageAccessItem status changes) -->
+    <section
+      class="settings-body"
+      data-state-view="permission-missing"
+      data-state-label="2. Sin permiso"
+    >
+      <div>
+        <div class="cat-header">APARIENCIA</div>
+        <div class="pref-row">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Tema</div>
+            <div class="pref-sub">Modo Oscuro (Obsidian)</div>
+          </div>
+          <div class="seg-pill">
+            <span class="seg-opt is-on">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+              Oscuro
+            </span>
+            <span class="seg-opt">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+              Claro
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="st-divider" />
+
+      <div>
+        <div class="cat-header">EDITOR DE TEXTO</div>
+        <div class="pref-row">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Tipo de letra</div>
+            <div class="pref-sub">Monoespaciada</div>
+          </div>
+          <div class="font-pill">
+            <span class="font-opt">Sans</span>
+            <span class="font-opt is-on" style="font-family:var(--font-mono);">Mono</span>
+          </div>
+        </div>
+
+        <div class="pref-row" style="margin-top:8px;">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Tamaño de letra</div>
+            <div class="pref-sub">Escala de lectura en sp</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="stepper-btn">−</button>
+            <span class="stepper-val">14 sp</span>
+            <button type="button" class="stepper-btn">+</button>
+          </div>
+        </div>
+
+        <div class="pref-row" style="margin-top:8px;">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Barra de símbolos</div>
+            <div class="pref-sub">Fila de accesos rápidos sobre el teclado</div>
+          </div>
+          <div class="m3-switch" aria-label="Activado"></div>
+        </div>
+      </div>
+
+      <hr class="st-divider" />
+
+      <div>
+        <div class="cat-header">ALMACENAMIENTO</div>
+        <div class="pref-row" style="align-items:flex-start;">
+          <span class="st-icon-tile" style="width:36px;height:36px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+          </span>
+          <div class="pref-text">
+            <div class="pref-title">Acceso completo</div>
+            <div class="pref-sub">Rutas directas del almacenamiento compartido.</div>
+            <div class="perm-footer">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);">
+                <span class="status-dot" style="background:var(--border-strong);"></span>
+                Estado: No autorizado
+              </span>
+              <button type="button" data-set-state="default" style="border:none;background:none;color:var(--accent-lavender);font-size:12px;font-weight:700;">
+                Conceder acceso
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="st-bottom-nav" aria-label="Navegación principal">
+      <a href="01-home.html" class="st-nav-item">
+        <span class="st-nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </span>
+        <span>Inicio</span>
+      </a>
+      <a href="02-browser.html" class="st-nav-item">
+        <span class="st-nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </span>
+        <span>Explorar</span>
+      </a>
+      <a href="04-editor.html" class="st-nav-item">
+        <span class="st-nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        </span>
+        <span>Editor</span>
+      </a>
+      <a href="05-settings.html" class="st-nav-item is-active">
+        <span class="st-nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>
